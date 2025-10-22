@@ -59,11 +59,29 @@ sniffer:
     - '+.push.apple.com'
     - '+.apple.com'
 
+ # =======================[change it]=======================
+#proxies:
+#  - name: "proxie1"
+#    type: vless
+#    server: x.x.x.x
+#    port: 123123
+#    uuid:
+#    flow: xtls-rprx-vision
+#    network: tcp
+#    tls: true
+#    udp: true
+#    reality-opts:
+#      public-key: 
+#      short-id: 
+#    servername: dl.google.com
+#    client-fingerprint: chrome
+
 proxy-providers:
   # Provider name
   provider1:
     type: http
-    url: "" # change it
+ # =======================[change it]=======================
+    url: "" 
     path: ./proxy_providers/provider1.yaml
     interval: 43200
     # Качаем без прокси
@@ -77,6 +95,8 @@ proxy-groups:
     type: fallback
     use: 
         - provider1
+    proxies:
+        - proxie1
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 150
